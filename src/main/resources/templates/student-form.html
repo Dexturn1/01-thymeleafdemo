@@ -18,27 +18,41 @@
     Country:
 
     <select th:field="*{country}">
-        <option th:each="tempCountry: ${countries}" th:value="${tempCountry}" th:text="${tempCountry}"></option>
+
+        <option th:each="tempCountry: ${countries}"
+                th:value="${tempCountry}"
+                th:text="${tempCountry}"></option>
+
     </select>
 
     <br><br>
 
-    <label>Favorite Programming Language:</label>
+    <label>Favorite Programming Language:</label><br>
+    <input type="radio" th:field="*{favoriteLanguage}"
+                        th:each="tempLang: ${languages}"
+                        th:value="${tempLang}"
+                        th:text="${tempLang}"
+    />
 
-    <!-- When I add radio buttons like this, it causes an error -->
-    <input type="radio" th:field="*{favoriteLanguage}" th:value="Go"> Go
-    <input type="radio" th:field="*{favoriteLanguage}" th:value="Java"> Java
-    <input type="radio" th:field="*{favoriteLanguage}" th:value="C++"> C++
-    <input type="radio" th:field="*{favoriteLanguage}" th:value="Rust">Rust
 
-    <!-- These lines work fine -->
-<!--    <input type="radio" th:field="*{favoriteLanguage}" value="Go"> Go -->
-<!--    <input type="radio" th:field="*{favoriteLanguage}" value="Java"> Java-->
-<!--    <input type="radio" th:field="*{favoriteLanguage}" value="C++"> C++-->
-<!--    <input type="radio" th:field="*{favoriteLanguage}" value="Rust">Rust-->
+<!--    <input type="radio" th:field="*{favoriteLanguage}" th:value="Go"> Go-->
+<!--    <input type="radio" th:field="*{favoriteLanguage}" th:value="Java">Java-->
+<!--    <input type="radio" th:field="*{favoriteLanguage}" th:value="'C++'"> C++-->
+<!--    <input type="radio" th:field="*{favoriteLanguage}" th:value="Rust"> Rust-->
+    <br><br>
 
+    Favorite Operating Systems:
+    <input type="checkbox" th:field="*{favoriteSystems}"
+           th:each="tempSystem : ${systems}"
+           th:value="${tempSystem}"
+           th:text="${tempSystem}"/>
+
+<!--    <input type="checkbox" th:field="*{favoriteSystems}" th:value="Linux"/>Linux>-->
+<!--    <input type="checkbox" th:field="*{favoriteSystems}" th:value="macOS"/>macOS-->
+<!--    <input type="checkbox" th:field="*{favoriteSystems}" th:value="'Microsoft Windows'"/>Microsoft Windows-->
 
     <br><br>
+
 
 
     <input type="submit" value="submit"/>
